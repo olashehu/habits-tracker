@@ -6,9 +6,8 @@ import {
   getUsers,
   saveUsers,
   setSession,
-  User,
-  Session,
 } from "@/src/lib/storage";
+import { Session, User } from "@/src/types/auth";
 
 export default function SignupForm() {
   const [email, setEmail] = useState("");
