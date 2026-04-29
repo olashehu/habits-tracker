@@ -1,31 +1,6 @@
-// Types for the storage layer
-export interface User {
-  id: string;
-  email: string;
-  password: string;
-  createdAt: string;
-}
-
-export interface Session {
-  userId: string;
-  email: string;
-};
-
-export interface Habit {
-  id: string;
-  userId: string;
-  name: string;
-  description: string;
-  frequency: "daily";
-  createdAt: string;
-  completions: string[];
-}
-
-
-// Keys for localStorage
-const USERS_KEY = "habit-tracker-users";
-const SESSION_KEY = "habit-tracker-session";
-const HABITS_KEY = "habit-tracker-habits";
+import { USERS_KEY, SESSION_KEY, HABITS_KEY } from "./constants";
+import { Session, User } from "../types/auth";
+import { Habit } from "../types/habits";
 
 // Helper function to safely parse JSON
 function safeParseJSON<T>(value: string | null, defaultValue: T): T {

@@ -1,5 +1,7 @@
+import ProtectedRoute from "@/src/components/shared/ProtectedRoute";
+
 const page = () => {
-  return <div>Dashboard</div>;
+  return <ProtectedRoute />;
 };
 
 export default page;

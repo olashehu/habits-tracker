@@ -1,6 +1,5 @@
-// Validation utilities for the habits tracker application
-
-import { User, Session, Habit } from "./storage";
+import { User, Session } from "@/src/types/auth";
+import { Habit } from "@/src/types/habits";
 
 // Email validation
 export function isValidEmail(email: string): boolean {
@@ -123,7 +122,7 @@ export function validateHabit(habit: Partial<Habit>): {
   }
 
   if (habit.completions) {
-    const invalidDates = habit.completions.filter((date) =>
+    const invalidDates = habit.completions.filter((date: string) =>
       isNaN(Date.parse(date)),
     );
     if (invalidDates.length > 0) {
@@ -191,4 +190,34 @@ export function sanitizeEmail(email: string): string {
 
 export function sanitizeString(input: string): string {
   return input.trim();
+}
+
+export function validateHabitName(name: string): {
+  valid: boolean;
+  value: string;
+  error: string | null;
+} {
+  const trimmed = name.trim();
+
+  if (!trimmed) {
+    return {
+      valid: false,
+      value: "",
+      error: "Habit name is required",
+    };
+  }
+
+  if (trimmed.length > 60) {
+    return {
+      valid: false,
+      value: "",
+      error: "Habit name must be 60 characters or fewer",
+    };
+  }
+
+  return {
+    valid: true,
+    value: trimmed,
+    error: null,
+  };
 }
