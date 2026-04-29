@@ -16,6 +16,9 @@ function safeParseJSON<T>(value: string | null, defaultValue: T): T {
 
 // Users functions
 export function getUsers(): User[] {
+  if (typeof window === "undefined") {
+    return [];
+  }
   const data = localStorage.getItem(USERS_KEY);
   return safeParseJSON(data, []);
 }
@@ -26,6 +29,9 @@ export function saveUsers(users: User[]): void {
 
 // Session functions
 export function getSession(): Session | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
   const data = localStorage.getItem(SESSION_KEY);
   return safeParseJSON(data, null);
 }
@@ -40,6 +46,9 @@ export function clearSession(): void {
 
 // Habits functions
 export function getHabits(): Habit[] {
+  if (typeof window === "undefined") {
+    return [];
+  }
   const data = localStorage.getItem(HABITS_KEY);
   return safeParseJSON(data, []);
 }
