@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getUsers, setSession } from "@/src/lib/storage";
+import { getUsers, setSession } from "@/lib/storage";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -57,6 +57,7 @@ export default function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             className="mt-1 block w-full border border-gray-300 rounded-md p-2"
             required
+            data-testid="login-email-input"
           />
         </div>
         <div>
@@ -70,12 +71,14 @@ export default function LoginForm() {
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1 block w-full border border-gray-300 rounded-md p-2"
             required
+            data-testid="login-password-input"
           />
         </div>
         {error && <p className="text-red-500">{error}</p>}
         <button
           type="submit"
           className="w-full bg-blue-500 text-white py-2 rounded-md"
+          data-testid="login-submit-button"
         >
           Login
         </button>

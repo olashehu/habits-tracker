@@ -4,11 +4,11 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { getHabits, getSession, saveHabits } from "@/src/lib/storage";
-import HabitCard from "@/src/components/habits/HabitCard";
-import HabitModal from "@/src/components/habits/HabitModal";
-import ConfirmationModal from "@/src/components/shared/ConfirmationModal";
-import { Habit } from "@/src/types/habits";
+import { getHabits, getSession, saveHabits } from "@/lib/storage";
+import HabitCard from "@/components/habits/HabitCard";
+import HabitModal from "@/components/habits/HabitModal";
+import ConfirmationModal from "@/components/shared/ConfirmationModal";
+import { Habit } from "@/types/habits";
 
 const ProtectedRoute = () => {
   const router = useRouter();

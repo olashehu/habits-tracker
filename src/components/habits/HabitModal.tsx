@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, type MouseEvent } from "react";
-import { Habit } from "@/src/types/habits";
-import { validateHabitName } from "@/src/lib/validators";
+import { Habit } from "@/types/habits";
+import { validateHabitName } from "@/lib/validators";
 
 type Props = {
   isOpen: boolean;

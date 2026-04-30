@@ -1,5 +1,5 @@
-import { User, Session } from "@/src/types/auth";
-import { Habit } from "@/src/types/habits";
+import { User, Session } from "@/types/auth";
+import { Habit } from "@/types/habits";
 
 // Email validation
 export function isValidEmail(email: string): boolean {

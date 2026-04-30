@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  getUsers,
-  saveUsers,
-  setSession,
-} from "@/src/lib/storage";
-import { Session, User } from "@/src/types/auth";
+import { getUsers, saveUsers, setSession } from "@/lib/storage";
+import { Session, User } from "@/types/auth";
 
 export default function SignupForm() {
   const [email, setEmail] = useState("");
@@ -73,6 +69,7 @@ export default function SignupForm() {
             onChange={(e) => setEmail(e.target.value)}
             className="mt-1 block w-full border border-gray-300 rounded-md p-2"
             required
+            data-testid="signup-email-input"
           />
         </div>
 
@@ -87,12 +84,14 @@ export default function SignupForm() {
             onChange={(e) => setPassword(e.target.value)}
             className="mt-1 block w-full border border-gray-300 rounded-md p-2"
             required
+            data-testid="signup-password-input"
           />
         </div>
         {error && <p className="text-red-500">{error}</p>}
         <button
           type="submit"
           className="w-full bg-blue-500 text-white py-2 rounded-md"
+          data-testid="signup-submit-button"
         >
           Sign Up
         </button>

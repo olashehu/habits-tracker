@@ -1,8 +1,8 @@
 "use client";
 
-import { Habit } from "@/src/types/habits";
-import { getHabitSlug } from "@/src/lib/slug";
-import { calculateCurrentStreak } from "@/src/lib/streak";
+import { Habit } from "@/types/habits";
+import { getHabitSlug } from "@/lib/slug";
+import { calculateCurrentStreak } from "@/lib/streak";
 
 interface HabitCardProps {
   habit: Habit;
